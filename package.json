@@ -1,0 +1,18 @@
+{
+  "name": "browser-storage-inspector",
+  "version": "1.0.0",
+  "description": "Zero-build offline PWA for auditing browser storage privacy risks.",
+  "main": "storage-audit.js",
+  "scripts": {
+    "test": "node --test tests/smoke.test.js"
+  },
+  "keywords": [
+    "privacy",
+    "localStorage",
+    "cookies",
+    "pwa",
+    "frontend"
+  ],
+  "license": "MIT",
+  "devDependencies": {}
+}

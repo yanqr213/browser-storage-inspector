@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#23495f">
+    <meta name="description" content="Offline browser storage privacy audit PWA.">
+    <title>Browser Storage Inspector</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Frontend privacy tooling</p>
+        <h1>Browser Storage Inspector</h1>
+      </div>
+      <div class="top-actions">
+        <button id="install-button" type="button" hidden>Install</button>
+        <button id="sample-button" type="button">Sample</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <h2 id="input-title">Import Storage Export</h2>
+        <div class="mode-row">
+          <label><input type="radio" name="input-type" value="json" checked> JSON</label>
+          <label><input type="radio" name="input-type" value="csv"> CSV</label>
+          <label><input type="radio" name="input-type" value="cookie"> Cookie header</label>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder='[{"domain":"app.internal.test","type":"localStorage","key":"userEmail","value":"ada@team.test"}]'></textarea>
+        <div class="actions">
+          <button id="audit-button" type="button">Audit</button>
+          <button id="clear-button" type="button" class="secondary">Clear</button>
+          <label class="file-button">Import file <input id="file-input" type="file" accept=".json,.jsonl,.csv,.txt,application/json,text/csv,text/plain"></label>
+        </div>
+        <p id="status" role="status">Paste a browser storage export to start.</p>
+      </section>
+
+      <section class="panel summary-panel" aria-labelledby="summary-title">
+        <h2 id="summary-title">Risk Summary</h2>
+        <div class="metric-grid">
+          <article><span>Items</span><strong id="items-count">0</strong></article>
+          <article><span>Total size</span><strong id="total-size">0 B</strong></article>
+          <article><span>High</span><strong id="high-count">0</strong></article>
+          <article><span>Medium</span><strong id="medium-count">0</strong></article>
+        </div>
+        <h3>Domains</h3>
+        <ul id="domain-list" class="plain-list"></ul>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="title-row">
+          <h2 id="results-title">Findings</h2>
+          <div class="actions compact">
+            <button id="export-json" type="button">JSON</button>
+            <button id="export-csv" type="button">CSV</button>
+            <button id="export-md" type="button">Markdown</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Type</th>
+                <th>Key</th>
+                <th>Size</th>
+                <th>Risk</th>
+                <th>Findings</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./storage-audit.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

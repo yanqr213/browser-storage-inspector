@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Browser Storage Inspector icon">
+  <rect width="512" height="512" rx="90" fill="#23495f"/>
+  <rect x="106" y="128" width="300" height="214" rx="28" fill="#fbfdfe"/>
+  <path d="M146 198h220M146 256h150" stroke="#2b7a78" stroke-width="28" stroke-linecap="round"/>
+  <path d="M256 330l64 48 64-48v-92H256z" fill="#f4c95d"/>
+  <path d="M298 310l23 24 49-62" fill="none" stroke="#1e2a32" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
